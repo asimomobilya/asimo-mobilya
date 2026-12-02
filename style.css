@@ -1,0 +1,702 @@
+:root {
+    --bg-page: #f5f3ef;
+    --bg-warm: #eae6df;
+    --bg-card: #ffffff;
+    --bg-anthracite: #1c1f24;
+    --bg-anthracite-dark: #141619;
+    --bg-anthracite-soft: #262a30;
+    --text-main: #1c1f24;
+    --text-muted: #555b64;
+    --accent-wood: #8c5e3c;
+    --accent-wood-dark: #6e472b;
+    --border-light: #dcd6cc;
+    --border-anthracite: rgba(255, 255, 255, 0.12);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+/* Header & Navigasyon */
+.site-header {
+    background-color: var(--bg-anthracite);
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-anthracite);
+    transition: transform 0.28s ease;
+    will-change: transform;
+}
+
+.site-header.header-hidden {
+    transform: translateY(-100%);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 76px;
+}
+
+.brand-logo img {
+    height: 42px;
+    width: auto;
+    display: block;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.main-nav a {
+    color: #d6dae0;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: #ffffff;
+}
+
+.ig-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background-color: var(--bg-anthracite-soft);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.ig-link:hover {
+    background-color: #32373f;
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Tipografi & Butonlar */
+.eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-wood);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.lead-text {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-wood);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-wood-dark);
+}
+
+.btn-outline {
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+    background-color: var(--bg-card);
+}
+
+.btn-outline:hover {
+    border-color: var(--bg-anthracite);
+}
+
+.btn-dark {
+    background-color: var(--bg-anthracite);
+    color: #ffffff;
+    margin-top: 10px;
+}
+
+.btn-dark:hover {
+    background-color: var(--bg-anthracite-soft);
+}
+
+.btn-whatsapp {
+    background-color: #1f7a4c;
+    color: #ffffff;
+    margin-top: 8px;
+}
+
+.btn-whatsapp:hover {
+    background-color: #175e3a;
+}
+
+/* Fotoğraf Üzeri Kampanya Vitrini (Sol Alt Hizalı) */
+.hero {
+    position: relative;
+    min-height: 600px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--bg-anthracite);
+    display: flex;
+    align-items: flex-end;
+    padding: 0 32px 28px 32px;
+    color: #ffffff;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 22, 25, 0.08) 0%,
+        rgba(20, 22, 25, 0.42) 55%,
+        rgba(20, 22, 25, 0.92) 100%
+    );
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+    margin-right: auto;
+}
+
+.hero-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #e6c39f;
+    background-color: rgba(20, 22, 25, 0.65);
+    border: 1px solid var(--border-anthracite);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    color: #ffffff;
+    font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+    margin-bottom: 8px;
+}
+
+.hero-subtitle {
+    color: #e4e7ec;
+    font-size: 0.98rem;
+    margin-bottom: 14px;
+    max-width: 480px;
+}
+
+.package-box {
+    background-color: rgba(28, 31, 36, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--border-anthracite);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    max-width: 440px;
+}
+
+.package-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e6c39f;
+    margin-bottom: 8px;
+}
+
+.package-list {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+}
+
+.package-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.96rem;
+    color: #ffffff;
+}
+
+.package-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #e6c39f;
+    font-weight: 700;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-light-outline {
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    background-color: rgba(28, 31, 36, 0.45);
+}
+
+.btn-light-outline:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: #ffffff;
+}
+
+/* Bölümler */
+.section {
+    padding: 84px 0;
+}
+
+.section-warm {
+    background-color: var(--bg-warm);
+}
+
+.section-head {
+    max-width: 620px;
+    margin-bottom: 42px;
+}
+
+.section-head p {
+    color: var(--text-muted);
+}
+
+/* Koleksiyon Bölüm Arka Planı */
+.collection-section {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--bg-anthracite);
+}
+
+.collection-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 22, 25, 0.62) 0%,
+        rgba(20, 22, 25, 0.42) 45%,
+        rgba(20, 22, 25, 0.68) 100%
+    );
+    z-index: 1;
+}
+
+.collection-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.collection-inner .eyebrow {
+    color: #e6c39f;
+}
+
+.collection-inner .section-head h2 {
+    color: #ffffff;
+}
+
+.collection-inner .section-head p {
+    color: #f3efe8;
+}
+
+/* Öne Çıkan Tasarımlar Kartları (Fotoğraf Üzeri Bindirme) */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.product-card {
+    position: relative;
+    min-height: 360px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--bg-anthracite-soft);
+    display: flex;
+    align-items: flex-end;
+    border: 1px solid var(--border-anthracite);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(20, 22, 25, 0.2);
+}
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 22, 25, 0.14) 0%,
+        rgba(28, 31, 36, 0.58) 52%,
+        rgba(20, 22, 25, 0.92) 100%
+    );
+    z-index: 1;
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    color: #ffffff;
+    width: 100%;
+}
+
+.card-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: #e6c39f;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.card-content h3 {
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    color: #e4e7ec;
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+
+/* Orta Kampanya / Koleksiyon Banner Alanı */
+.mid-banner {
+    position: relative;
+    min-height: 440px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--bg-anthracite);
+    display: flex;
+    align-items: center;
+    padding: 64px 0;
+    color: #ffffff;
+    border-top: 1px solid var(--border-anthracite);
+    border-bottom: 1px solid var(--border-anthracite);
+}
+
+.mid-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(20, 22, 25, 0.88) 0%,
+        rgba(28, 31, 36, 0.65) 55%,
+        rgba(28, 31, 36, 0.25) 100%
+    );
+    z-index: 1;
+}
+
+.mid-banner-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.mid-banner-content h2 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.mid-banner-content p {
+    color: #e4e7ec;
+    font-size: 1.02rem;
+    margin-bottom: 24px;
+    max-width: 520px;
+}
+
+/* Özel Üretim Bölümü */
+.custom-section {
+    padding: 84px 0;
+    background-color: var(--bg-warm);
+}
+
+.split-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.feature-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    color: var(--text-main);
+}
+
+.feature-list li::before {
+    content: "— ";
+    color: var(--accent-wood);
+    font-weight: 700;
+}
+
+.custom-visual-box {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 380px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--bg-anthracite-soft);
+    border: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-visual-box img,
+.custom-visual-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    margin: 0 auto;
+}
+
+.custom-visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(20, 22, 25, 0.05) 0%,
+        rgba(20, 22, 25, 0.28) 60%,
+        rgba(20, 22, 25, 0.72) 100%
+    );
+    z-index: 1;
+}
+
+.custom-visual-caption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 14px 18px;
+    color: #ffffff;
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+}
+
+/* Hakkımızda Bölümü */
+.about-section {
+    padding: 84px 0;
+    background-color: var(--bg-page);
+}
+
+.about-box {
+    max-width: 740px;
+}
+
+.about-box p {
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.about-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* İletişim Alanı & Kartı */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items: center;
+}
+
+.contact-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 28px;
+    display: grid;
+    gap: 12px;
+}
+
+.contact-card p {
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+.contact-card strong {
+    color: var(--text-main);
+}
+
+.map-link {
+    color: var(--accent-wood-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.map-link:hover {
+    color: var(--bg-anthracite);
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--bg-anthracite-dark);
+    color: #b8bec7;
+    padding: 32px 0;
+    border-top: 1px solid var(--border-anthracite);
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    height: 34px;
+    width: auto;
+}
+
+.site-footer p {
+    font-size: 0.88rem;
+}
+
+/* Mobil Uyum */
+@media (max-width: 900px) {
+    .hero-grid,
+    .product-grid,
+    .split-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .header-inner {
+        min-height: 64px;
+        gap: 12px;
+    }
+
+    .brand-logo img {
+        height: 36px;
+    }
+
+    .ig-link {
+        font-size: 0.82rem;
+        padding: 6px 11px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 0 20px 20px 20px;
+        align-items: flex-end;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .package-box {
+        max-width: 100%;
+        padding: 12px 14px;
+    }
+
+    .mid-banner {
+        min-height: 380px;
+        padding: 48px 0;
+    }
+
+    .section,
+    .custom-section,
+    .about-section {
+        padding: 56px 0;
+    }
+
+    .product-card {
+        min-height: 290px;
+    }
+
+    .custom-visual-box,
+    .custom-visual-box img,
+    .custom-visual-img {
+        height: 260px;
+        min-height: 240px;
+        max-height: 300px;
+    }
+
+    .contact-card {
+        padding: 20px;
+    }
+}
